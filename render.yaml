@@ -1,0 +1,58 @@
+# Gestione Piazzali (Web App)
+
+Web app semplice (Flask) per:
+- caricare mensilmente un file Excel (.xlsx)
+- importare i dati per **anno / mese / piazzale**
+- visualizzare tabella: **Numero**, **Nome articolo**, **Quantità richiesta**
+- esportare CSV
+
+## Requisiti
+- Python 3.10+
+- pip
+
+## Installazione
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+## Avvio
+```bash
+python app.py
+```
+Apri: http://localhost:5000
+
+## Note sul formato Excel (come il tuo file)
+- Il foglio `NULL` viene ignorato
+- Ogni foglio mese (es. `GENNAIO`) contiene:
+  - riga 1: nomi dei piazzali in blocchi di 4 colonne
+  - da riga 3 in poi: dati per ogni piazzale con 3 colonne utili:
+    1) Numero
+    2) Articolo
+    3) Quantità richiesta
+  - le colonne globali tipo `TOTALE DISPONIBILE` e `DA ORDINARE` non vengono importate.
+
+## Produzione (consigli)
+Per metterla online:
+- usare un server WSGI (es. gunicorn) + reverse proxy (nginx)
+- impostare `FLASK_SECRET_KEY` come variabile d'ambiente
+- mettere `data.db` e `uploads/` su storage persistente
+
+
+## Deploy online su Render (consigliato)
+Questo progetto include `render.yaml` già pronto.
+
+### Passi
+1) Carica questa cartella su GitHub (repo nuovo).
+2) Su Render: **New + → Blueprint** e seleziona il repo.
+3) Conferma: Render creerà un Web Service e un disco persistente.
+4) Quando finisce il deploy, apri l’URL che Render ti fornisce.
+
+### Note importanti
+- Il DB SQLite e gli upload vengono salvati sul **disco persistente** montato in `/var/data`.
+- Se aggiorni il codice, i dati restano (finché il disco resta collegato al servizio).

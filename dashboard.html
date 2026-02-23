@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% set title = "Carica file Excel" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">Carica il file mensile (.xlsx)</h1>
+          <p class="text-muted mb-4">
+            Il sistema importerà tutti i fogli (mesi) tranne <strong>NULL</strong>.
+            Per ogni mese, legge i blocchi per <em>piazzale</em> e salva: <strong>Numero</strong>, <strong>Nome articolo</strong>, <strong>Quantità richiesta</strong>.
+          </p>
+
+          <form method="post" enctype="multipart/form-data" class="d-grid gap-3">
+            <div>
+              <label class="form-label">Anno (es. 2026)</label>
+              <input name="year" class="form-control" required placeholder="2026">
+            </div>
+            <div>
+              <label class="form-label">File Excel .xlsx</label>
+              <input name="file" type="file" class="form-control" accept=".xlsx" required>
+            </div>
+
+            <button class="btn btn-primary">Carica & Importa</button>
+          </form>
+
+          <hr class="my-4">
+          <div class="small text-muted">
+            Nota: le colonne globali tipo <strong>TOTALE DISPONIBILE</strong> e <strong>DA ORDINARE</strong> vengono ignorate.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
